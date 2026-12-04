@@ -17,18 +17,41 @@ int main()
 
     cout << endl;
 
-    cout << "How many scores do you want to enter? ";
-    cin >> userInput;
-    
-    cout << endl;
-
-    for (int counter = 0; counter < userInput; counter++)
+    do
     {
-        cout << "Enter score #" << (counter + 1) << ": ";
-        cin >> scoresInput;
+        cout << "How many scores do you want to enter? ";
+        cin >> userInput;
+        
+        cout << endl;
+        
+        if (userInput > 0 && userInput <= 50)
+        {
+            for (int counter = 0; counter < userInput; counter++)
+            {
+                do 
+                {
+                    cout << "Enter score #" << (counter + 1) << ": ";
+                    cin >> scoresInput;
 
-        userArray[counter] = scoresInput;
-    }
+                    if (scoresInput < 0)
+                    {
+                        cout << "\nYou typed an invalid number. Try again!\n";
+                    }
+
+                } while(scoresInput < 0);
+
+                userArray[counter] = scoresInput;
+            }
+        }
+
+        else
+        {
+            cout << "You typed an invalid number. Try again!\n";
+
+            cout << endl;
+        }
+
+    } while (userInput <= 0 || userInput > 50);
 
     cout << endl;
 
@@ -42,7 +65,7 @@ int main()
     cout << endl;
 
     cout << "Highest score: " << findMax(userArray, userInput);
-    
+            
     cout << endl;
 
     cout << "Lowest score: " << findMin(userArray, userInput);
