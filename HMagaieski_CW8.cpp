@@ -1,3 +1,15 @@
+/*
+* Class: CMSC140 CRN 20808
+* Instructor: Mr. Huseyin Aygun
+* Project: Classwork 8
+* Description: Sorts student scores and calculates their statistics.
+* Due Date: 12/14/2026
+* I pledge that I have completed the programming assignment independently.
+* I have not copied the code from a student or any source.
+* I have not given my code to any student.
+* Print your Name here: Henrique Magaieski
+*/
+
 #include <iostream>
 #include <iomanip>
 using namespace std;
@@ -33,12 +45,12 @@ int main()
                     cout << "Enter score #" << (counter + 1) << ": ";
                     cin >> scoresInput;
 
-                    if (scoresInput < 0)
+                    if (scoresInput <= 0)
                     {
                         cout << "\nYou typed an invalid number. Try again!\n";
                     }
 
-                } while(scoresInput < 0);
+                } while(scoresInput <= 0);
 
                 userArray[counter] = scoresInput;
             }
@@ -95,18 +107,21 @@ void selectionSort(int array[], int size)
 {
     cout << "Scores ordered high to low: ";
 
-    for (int counter = 0; counter < size; counter++)
+    for (int counter = 0; counter < size - 1; counter++)
     {
-        for (int counter2 = 0; counter2 < size - 1; counter2++)
-        {
-            int temp = array[counter2];
+        int maxIndex = counter;
 
-            if (array[counter2] < array[counter2 + 1])
+        for (int counter2 = counter + 1; counter2 < size; counter2++)
+        {
+            if (array[counter2] > array[maxIndex])
             {
-                array[counter2] = array[counter2 + 1];
-                array[counter2 + 1] = temp;
+                maxIndex = counter2;
             }
         }
+
+        int temp = array[counter];
+        array[counter] = array[maxIndex];
+        array[maxIndex] = temp;
     }
 
     for (int counter = 0; counter < size; counter++)
