@@ -1,20 +1,46 @@
 #include <iostream>
+#include <cmath>
 using namespace std;
 
 int main()
 {
-    int array[5] = {10, 4, 9, 7, 2};
-    int minIndex = 0;
+    int userInput = 0;
 
-    for (int counter = 1; counter < 5; counter++)
-    {   
-        if (array[counter] < array[minIndex])
-        {
-            minIndex = array[counter];
-        }
-
-        
+    cout << "1. Square Root\n2. Cube Root\n";
+    cout << "Type your choice: ";
+    cin >> userInput;
+    
+    if (userInput != 1 || userInput != 2)
+    {
+        cout << "Invalid number. You must type 1 or 2!";
     }
 
-    return 0;
+    else
+    {
+        switch(userInput)
+        {
+            case 1:
+            {
+                int root = 0;
+
+                cout << "Type a number: ";
+                cin >> root;
+
+                cout << sqrt(root);
+                break;
+            }
+            case 2:
+            {
+                int cube = 0;
+
+                cout << "Type a number: ";
+                cin >> cube;
+                
+                cout << cbrt(cube);
+                break;
+            }
+        }
+
+        return 0;
+    }
 }
